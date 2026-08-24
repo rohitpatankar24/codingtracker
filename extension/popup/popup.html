@@ -1,0 +1,103 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Squad — Pin Problem</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div class="header">
+        <span class="logo-mark">S</span>
+        <span class="logo-text">Squad</span>
+      </div>
+
+      <div id="setup-view" class="view hidden">
+        <p class="hint">
+          Paste the details from your Squad account's <strong>Browser extension</strong> page
+          (sidebar → Browser extension) to connect.
+        </p>
+        <div class="field">
+          <label for="api-base">Site address</label>
+          <input id="api-base" type="text" placeholder="http://localhost:5000" />
+        </div>
+        <div class="field">
+          <label for="token-input">Extension token</label>
+          <input id="token-input" type="password" placeholder="Paste your token" />
+        </div>
+        <div id="setup-error" class="error hidden"></div>
+        <button id="save-setup" class="btn btn-primary">Connect</button>
+      </div>
+
+      <div id="main-view" class="view hidden">
+        <div class="mode-tabs">
+          <button type="button" id="mode-pin-tab" class="mode-tab active">Pin</button>
+          <button type="button" id="mode-challenge-tab" class="mode-tab">Challenge</button>
+        </div>
+
+        <div id="detected-card" class="card">
+          <div class="card-label" id="detected-label">Detected problem</div>
+          <div class="field">
+            <label for="problem-title">Title</label>
+            <input id="problem-title" type="text" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="problem-platform">Platform</label>
+              <select id="problem-platform">
+                <option value="leetcode">leetcode</option>
+                <option value="codeforces">codeforces</option>
+                <option value="gfg">gfg</option>
+                <option value="other">other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="problem-difficulty">Difficulty</label>
+              <input id="problem-difficulty" type="text" placeholder="optional" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="problem-url">Link</label>
+            <input id="problem-url" type="text" />
+          </div>
+        </div>
+
+        <div id="challenge-fields" class="card hidden">
+          <div class="field">
+            <label for="challenge-name">Challenge name</label>
+            <input id="challenge-name" type="text" placeholder="Defaults to the problem title" />
+          </div>
+          <div class="field" style="margin-bottom: 0;">
+            <label for="challenge-duration">Time limit</label>
+            <select id="challenge-duration">
+              <option value="15">15 minutes</option>
+              <option value="30" selected>30 minutes</option>
+              <option value="60">1 hour</option>
+              <option value="">No time limit</option>
+            </select>
+          </div>
+          <p class="hint" id="challenge-gfg-hint" style="margin: 8px 0 0;">
+            GeeksforGeeks has no submission API, so this challenge will be timed by a manual
+            "I solved it" click instead of auto-detection.
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="group-select">Group</label>
+          <select id="group-select"></select>
+        </div>
+
+        <div id="main-error" class="error hidden"></div>
+        <div id="main-success" class="success hidden"></div>
+
+        <button id="action-button" class="btn btn-primary">Pin to chat</button>
+        <button id="reset-link" class="link-btn">Disconnect extension</button>
+      </div>
+
+      <div id="loading-view" class="view">
+        <p class="hint">Loading…</p>
+      </div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
